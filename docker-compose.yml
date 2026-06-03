@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./blog_backend
+    container_name: blog-backend
+    restart: always
+    ports:
+      - "8001:8000"
+    environment:
+      DB_HOST: "192.168.1.8"
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: "020110"
+      DB_NAME: myapp
+      QDRANT_URL: "http://192.168.1.8:6333"
+      QDRANT_COLLECTION: MyBlog
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+
+  frontend:
+    build: ./blog_frontend
+    container_name: blog-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
